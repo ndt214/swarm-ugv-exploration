@@ -82,8 +82,13 @@ def main():
         for s in ax.spines.values():
             s.set_visible(False)
         print(f'{os.path.basename(yaml_path)}: rotation {np.degrees(np.arctan2(R[1, 0], R[0, 0])):.1f} deg')
-    axes[0].plot([lo[0] + 0.1, lo[0] + 1.1], [lo[1] + 0.08] * 2, color='k', lw=2)
-    axes[0].text(lo[0] + 0.6, lo[1] + 0.15, '1 m', ha='center', va='bottom', fontsize=8)
+    # thanh ti le 1 m dat BEN DUOI ban do (ngoai vung anh), khong de len map
+    for ax in axes:
+        ax.set_ylim(ys[0] - 0.45, ys[-1])
+        ax.set_xlim(xs[0], xs[-1])
+    yb = ys[0] - 0.30
+    axes[0].plot([xs[0], xs[0] + 1.0], [yb, yb], color='k', lw=2, solid_capstyle='butt')
+    axes[0].text(xs[0] + 1.05, yb, '1 m', ha='left', va='center', fontsize=8)
     note = ('Black: walls in the SLAM map. Blue: tape-measured floor plan. '
             'Maps placed on the plan by ICP (rotation and translation only).')
     note = textwrap.fill(note, width=int(fig.get_figwidth() * 17))
