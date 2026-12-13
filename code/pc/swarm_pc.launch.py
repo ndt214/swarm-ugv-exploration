@@ -46,7 +46,7 @@ def rewrite(v, key, r):
     if key == 'odom_topic' and v in ('/odom', 'odom'):
         return f'/{r}/odom'
     if key == 'filter_info_topic' and isinstance(v, str) and not v.startswith('/'):
-        return f'/{r}/{v}'
+        return f'/{r}/{v}'           # costmap filter (dat cho duong di): /robotN/reserve_filter_info
     if key == 'topic' and v in ('/scan', 'scan'):
         # Nav2 dung scan GOC: phai THAY robot kia de tranh va cham.
         return f'/{r}/scan'

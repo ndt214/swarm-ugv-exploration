@@ -33,7 +33,7 @@ from tf2_ros import Buffer, TransformListener
 #     len sat tuong, goal timeout, roi lai chon frontier ben canh -> keo dai hang phut.
 #   - max_visits (1): toi 1 frontier 1 lan ma no van con -> bo qua (truoc: 2 lan).
 #   - DIEU KIEN DUNG theo dien tich: neu dien tich ban do da biet khong tang them > stall_gain (0.2 m2)
-#     trong stall_time (30 s) -> coi nhu kham pha xong: huy cac goal, bao 'Ket thuc kham pha', ve nha.
+#     trong stall_time (ban 4: 30 s; ban 4b: 60 s) -> coi nhu kham pha xong: huy cac goal, bao 'Ket thuc kham pha', ve nha.
 #     (truoc: chi dung khi HET HAN frontier -> co frontier nho lien tuc xuat hien thi khong bao gio ve).
 
 
@@ -462,6 +462,8 @@ class FrontierAllocator(Node):
     def on_accept(self, fut, r, g):
         handle = fut.result()
         if self.busy.get(r) != g:          # goal da bi huy/thay the truoc khi duoc nhan
+            if handle.accepted:            # Nav2 nhan tre -> huy luon, khong de robot chay toi goal cu
+                handle.cancel_goal_async()
             return
         self.handles[r] = handle
         if not handle.accepted:

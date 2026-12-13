@@ -1,3 +1,12 @@
-# /etc/udev/rules.d/99-robot.rules  -> ten cong co dinh
+# /etc/udev/rules.d/99-robot.rules  -> fixed names /dev/arduino and /dev/lidar
+# The two robots use different USB chips, so each robot gets its own block (keep only that block on it).
+# Check with: ls -l /dev/serial/by-id/
+# Install:    sudo cp 99-robot.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+
+# Robot 1: Arduino FTDI, RPLIDAR A1 adapter CH340
 SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{serial}=="A5069RR4", SYMLINK+="arduino", MODE="0666"
 SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", SYMLINK+="lidar", MODE="0666"
+
+# Robot 2: Arduino Uno clone CH340, RPLIDAR A1 adapter CP2102
+# SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", SYMLINK+="arduino", MODE="0666"
+# SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", SYMLINK+="lidar", MODE="0666"

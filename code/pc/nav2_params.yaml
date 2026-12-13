@@ -30,24 +30,24 @@ controller_server:
       plugin: "nav2_controller::SimpleGoalChecker"
       stateful: True
       xy_goal_tolerance: 0.25
-      yaw_goal_tolerance: 0.15          # ~8.6 do; muon bo qua huong cuoi thi dat 3.14
+      yaw_goal_tolerance: 3.14
     FollowPath:
       plugin: "dwb_core::DWBLocalPlanner"
       debug_trajectory_details: False
-      min_vel_x: 0.0
+      min_vel_x: -0.08
       min_vel_y: 0.0
       max_vel_x: 0.20
       max_vel_y: 0.0
       max_vel_theta: 0.6
-      min_speed_xy: 0.0
+      min_speed_xy: 0.05
       max_speed_xy: 0.20
-      min_speed_theta: 0.0
-      acc_lim_x: 0.5
+      min_speed_theta: 0.3
+      acc_lim_x: 2.5
       acc_lim_y: 0.0
-      acc_lim_theta: 1.5
-      decel_lim_x: -0.5
+      acc_lim_theta: 3.5
+      decel_lim_x: -2.5
       decel_lim_y: 0.0
-      decel_lim_theta: -1.5
+      decel_lim_theta: -3.5
       vx_samples: 20
       vy_samples: 1
       vtheta_samples: 20
@@ -59,12 +59,12 @@ controller_server:
       trans_stopped_velocity: 0.05
       short_circuit_trajectory_evaluation: True
       stateful: True
-      critics: ["RotateToGoal", "Oscillation", "BaseObstacle", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
-      BaseObstacle.scale: 0.02
+      critics: ["RotateToGoal", "Oscillation", "ObstacleFootprint", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
+      ObstacleFootprint.scale: 0.02
       PathAlign.scale: 32.0
-      PathAlign.forward_point_distance: 0.1
+      PathAlign.forward_point_distance: 0.325
       GoalAlign.scale: 24.0
-      GoalAlign.forward_point_distance: 0.1
+      GoalAlign.forward_point_distance: 0.325
       PathDist.scale: 32.0
       GoalDist.scale: 24.0
       RotateToGoal.scale: 32.0
@@ -83,7 +83,7 @@ local_costmap:
       width: 3
       height: 3
       resolution: 0.05
-      robot_radius: 0.16                # khung 227x180 mm: nua duong cheo 0.145 + 1.5 cm du phong
+      footprint: "[[0.105, 0.1525], [0.105, -0.1525], [-0.105, -0.1525], [-0.105, 0.1525]]"
       transform_tolerance: 0.5
       plugins: ["obstacle_layer", "inflation_layer"]
       obstacle_layer:
@@ -97,14 +97,14 @@ local_costmap:
           marking: True
           data_type: "LaserScan"
           raytrace_max_range: 5.0
-          inf_is_valid: true            # A1 tra inf khi khong co phan xa -> van xoa o trong
+          inf_is_valid: false            # A1 tra inf khi khong co phan xa -> van xoa o trong
           raytrace_min_range: 0.0
           obstacle_max_range: 2.5
-          obstacle_min_range: 0.20      # bo diem dinh vao than xe / module wifi
+          obstacle_min_range: 0.15      # bo diem dinh vao than xe / module wifi
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
-        cost_scaling_factor: 8.0
-        inflation_radius: 0.30
+        cost_scaling_factor: 3.0
+        inflation_radius: 0.40
       always_send_full_costmap: True
 
 global_costmap:
@@ -115,7 +115,7 @@ global_costmap:
       publish_frequency: 2.0
       global_frame: map
       robot_base_frame: base_link
-      robot_radius: 0.16                # giong local_costmap
+      robot_radius: 0.19
       resolution: 0.05
       track_unknown_space: true         # can cho kham pha: vung chua biet duoc phep lap ke hoach
       transform_tolerance: 0.5
@@ -134,15 +134,21 @@ global_costmap:
           marking: True
           data_type: "LaserScan"
           raytrace_max_range: 5.0
-          inf_is_valid: true            # A1 tra inf khi khong co phan xa -> van xoa o trong
+          inf_is_valid: false            # A1 tra inf khi khong co phan xa -> van xoa o trong
           raytrace_min_range: 0.0
           obstacle_max_range: 2.5
-          obstacle_min_range: 0.20
+          obstacle_min_range: 0.15
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
-        cost_scaling_factor: 8.0
-        inflation_radius: 0.30
+        cost_scaling_factor: 3.0
+        inflation_radius: 0.40
       always_send_full_costmap: True
+      filters: ["reserve_filter"]
+      reserve_filter:
+        plugin: "nav2_costmap_2d::KeepoutFilter"
+        enabled: True
+        filter_info_topic: "reserve_filter_info"
+
 
 planner_server:
   ros__parameters:
@@ -207,8 +213,8 @@ velocity_smoother:
     feedback: "OPEN_LOOP"
     max_velocity: [0.20, 0.0, 0.6]
     min_velocity: [-0.20, 0.0, -0.6]
-    max_accel: [0.5, 0.0, 1.5]
-    max_decel: [-0.5, 0.0, -1.5]
+    max_accel: [0.5, 0.0, 3.5]
+    max_decel: [-0.5, 0.0, -3.5]
     odom_topic: "odom"
     odom_duration: 0.1
     deadband_velocity: [0.0, 0.0, 0.0]

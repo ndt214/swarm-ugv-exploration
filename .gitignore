@@ -4,6 +4,5 @@ log/
 .venv/
 __pycache__/
 *.pyc
-unitree_g1/
 *.bag
 *.db3

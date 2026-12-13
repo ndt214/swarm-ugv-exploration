@@ -1,0 +1,20 @@
+=========== TONG KET KHAM PHA NHIEU ROBOT ===========
+Thoi gian (tu luc robot dau tien chay): 187 s (3.1 phut)
+Dien tich da biet (ban do chung)      : 23.19 m2
+  dat 90% dien tich luc             : 50 s
+  dat 95% dien tich luc             : 54 s
+  dat 99% dien tich luc             : 94 s
+--- robot1 ---
+  Quang duong      : 10.82 m
+  Thoi gian di chuyen thuc: 60 s   (dung han lan cuoi luc 113 s)
+  Goal             : 6 tong | 6 thanh cong | 0 that bai | 0 huy
+  Ban do rieng     : 21.76 m2 (94% ban do chung)
+--- robot2 ---
+  Quang duong      : 13.66 m
+  Thoi gian di chuyen thuc: 99 s   (dung han lan cuoi luc 133 s)
+  Goal             : 6 tong | 4 thanh cong | 1 that bai | 1 huy
+  Ban do rieng     : 22.92 m2 (99% ban do chung)
+Tong quang duong   : 24.47 m
+Toc do kham pha    : 7.45 m2/phut
+Hieu qua quang duong: 0.95 m2 / m
+Quet trung nhau    : 93% (tong ban do rieng / ban do chung - 1; 0% = khong trung)

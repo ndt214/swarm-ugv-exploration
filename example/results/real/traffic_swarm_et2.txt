@@ -1,0 +1,6 @@
+=== TRAFFIC [swarm_et2] dieu phoi ===
+thoi gian 352 s
+khoang cach 2 robot: nho nhat 0.40 m, p5 0.87 m
+so lan gap gan < 0.5 m: 1
+so lan nhuong: 2 | tong thoi gian nhuong: robot1 3.8 s, robot2 1.0 s
+so lan ket doi dau: 0 | so lan lui: 0
