@@ -40,27 +40,11 @@ Configuration E (Nav2 on the robots + traffic_manager), 2 robots, one valid run 
 
 The RPLIDAR A1 overestimates distance more and more with range (+31 cm at 3.5 m on robot 1). Correcting each beam with a triangulation model, `r = r_L / (1 + c·r_L)`, fitted on 7 tape-measured points (`scan_correct.py`, c = 0.02272 m⁻¹ on robot 1; robot 2's LiDAR only has a constant offset of about −1.6 cm, so c = 0), brought the single-robot map RMSE from 12.72 cm down to 5.29 cm.
 
-Example maps:
+The same room mapped by one robot and by two robots, both maps placed on the tape-measured floor plan:
 
-| One robot (`map_r2`) | Two robots, merged (`map_swarm_et4`, configuration E) |
-| --- | --- |
-| ![1 robot](example/maps/map_r2.png) | ![2 robots](example/maps/map_swarm_et4.png) |
+![Map of the same room by 1 robot and by 2 robots](example/maps/maps_1_vs_2_robots.png)
 
-### Simulation with 1, 2 and 3 robots
-
-I also ran the system in Gazebo on a larger map (~280 m²) to see how it scales. One run per setup; logs in `example/results/` (`explore_*.csv`: mapped area, frontiers, active robots; `eval_*.csv`: ground-truth vs estimated pose). The simulation launch files and world are not in this repository yet, and `swarm_pc.launch.py` as published only accepts `robot1` and `robot2`.
-
-| Robots | Time to 90 % of the map | Exploration finished (`done`) | End of log | Pose error, mean (max) |
-| --- | --- | --- | --- | --- |
-| 1 | 174 s | 534 s | 684 s | 3.2 cm (13 cm) |
-| 2 | 74 s | 262 s | 400 s | 4.6 cm (17 cm) |
-| 3 | 66 s | 184 s | 308 s | 4.5 cm (39 cm) |
-
-Times are counted from the first log line (t = 22 s in the logs). Going from 2 to 3 robots helps much less than going from 1 to 2. My guess is that the robots start close together and cover the same areas early on.
-
-| Explored area over time | Pose error over time |
-| --- | --- |
-| ![coverage](example/results/coverage.png) | ![error](example/results/error.png) |
+Drawn with `eval/maps_on_plan.py` (same alignment as `eval/map_vs_plan.py`).
 
 ## Hardware
 
@@ -85,7 +69,7 @@ code/
 eval/        explore_metrics_multi.py (logs mapped area over time), map_vs_plan.py + plan5.json (map vs
              tape-measured floor plan), plot_results.py (all result figures and tables), make_flowcharts.py
 tools/       sync_from_lab.sh: copies the files used in the experiments from the PC and robots into the repo
-example/     maps/ example maps, results/ simulation logs and plots, results/real/ logs of the real runs
+example/     maps/ maps and the figure above, results/real/ logs of the real runs
 ```
 
 - `frontier_allocator.py`: finds frontier clusters on the shared map, splits long ones with k-means, keeps only points at least 0.20 m from obstacles, and assigns them to robots with the Hungarian algorithm (cost = path length from Nav2's planner minus a bonus for cluster size, plus a penalty if two paths cross). Stops when the mapped area grows by less than 0.2 m² in 60 s, then sends every robot back to its start.
