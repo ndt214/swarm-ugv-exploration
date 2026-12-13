@@ -11,7 +11,7 @@ then ICP with rotation and translation only), then resampled into the plan frame
       ~/maps/map_swarm_et4.yaml   "2 robots, merged map (configuration E, run et4)" \
       --out example/maps/maps_1_vs_2_robots.png
 """
-import argparse, os, sys
+import argparse, os, sys, textwrap
 import numpy as np
 import cv2
 import matplotlib
@@ -84,9 +84,11 @@ def main():
         print(f'{os.path.basename(yaml_path)}: rotation {np.degrees(np.arctan2(R[1, 0], R[0, 0])):.1f} deg')
     axes[0].plot([lo[0] + 0.1, lo[0] + 1.1], [lo[1] + 0.08] * 2, color='k', lw=2)
     axes[0].text(lo[0] + 0.6, lo[1] + 0.15, '1 m', ha='center', va='bottom', fontsize=8)
-    fig.text(0.01, 0.01, 'Black: walls in the SLAM map. Blue: tape-measured floor plan. '
-             'Maps placed on the plan by ICP (rotation and translation only).', fontsize=7, color='#555555')
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    note = ('Black: walls in the SLAM map. Blue: tape-measured floor plan. '
+            'Maps placed on the plan by ICP (rotation and translation only).')
+    note = textwrap.fill(note, width=int(fig.get_figwidth() * 17))
+    fig.text(0.01, 0.01, note, fontsize=7, color='#555555', va='bottom')
+    fig.tight_layout(rect=(0, 0.03 * (note.count('\n') + 1), 1, 1))
     fig.savefig(a.out, dpi=200, bbox_inches='tight', pad_inches=0.05)
     print('saved', a.out)
 
